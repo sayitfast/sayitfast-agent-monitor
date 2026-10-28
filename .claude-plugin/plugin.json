@@ -1,0 +1,8 @@
+{
+  "name": "agent-monitor",
+  "version": "0.1.0",
+  "description": "Progress bar and live panel showing what running subagents are doing",
+  "author": {
+    "name": "Rhett Herring"
+  }
+}

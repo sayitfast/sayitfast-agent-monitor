@@ -1,0 +1,7 @@
+Use four parallel subagents for independent work. Have each one explore this
+folder separately and write a one-paragraph summary back to me:
+1) list the top-level files and folders,
+2) find the largest three files,
+3) find any README or docs files,
+4) report which programming languages are present.
+Do not change anything.

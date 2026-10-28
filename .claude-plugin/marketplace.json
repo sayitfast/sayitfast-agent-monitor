@@ -1,0 +1,14 @@
+{
+  "name": "rhett-local",
+  "owner": {
+    "name": "Rhett Herring"
+  },
+  "plugins": [
+    {
+      "name": "agent-monitor",
+      "source": "./",
+      "description": "Progress bar and live panel showing what running subagents are doing",
+      "version": "0.1.0"
+    }
+  ]
+}
