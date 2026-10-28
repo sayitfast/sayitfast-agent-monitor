@@ -1,0 +1,75 @@
+# agent-monitor
+
+A Claude Code plugin that shows what your running subagents are doing.
+
+- **Status line:** a progress bar of subagents, plus one line per running subagent showing its current action.
+- **Live panel:** a full-screen view for a second terminal. Each subagent gets a pixel-art monster and shows its job, current action, token count and estimated cost.
+
+Python 3 standard library only. No dependencies.
+
+## Install
+
+In Claude Code, add this folder as a local marketplace, then install the plugin:
+
+```
+/plugin marketplace add /path/to/agent-monitor
+/plugin install agent-monitor@rhett-local
+```
+
+Restart Claude Code. The plugin's hooks start recording subagent activity to `~/.claude/agent-monitor/<session_id>.json`.
+
+## Status line (optional)
+
+The plugin does not set the status line for you. To turn it on, add this to `~/.claude/settings.json`:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "python3 /path/to/agent-monitor/scripts/statusline.py"
+  }
+}
+```
+
+If you already have a status line, it is kept and printed first:
+
+- Set `AGENT_MONITOR_BASE` to the command that prints your existing status line, or
+- Put it in `~/.claude/statusline-command.sh` (used automatically if it exists).
+
+## Live panel
+
+Run this in a second terminal next to Claude Code:
+
+```bash
+python3 scripts/panel.py              # follow recently active sessions
+python3 scripts/panel.py SESSION_ID   # follow one session
+```
+
+- **Enter** clears finished subagents.
+- **Ctrl+C** quits.
+
+The panel shows up to 4 sessions that were active in the last 30 minutes. Monsters use 24-bit color, so use a terminal that supports truecolor.
+
+## Token counts and cost
+
+Token counts come from Claude Code's subagent logs in `~/.claude/projects/`. Costs are estimates at API list prices, set in the `PRICES` table at the top of `scripts/panel.py`. A model that isn't in the table shows `price n/a`; add it to the table to fix that.
+
+## How it works
+
+| Script | Role |
+|---|---|
+| `scripts/track.py` | Runs on every hook event and updates the per-session state file. Always silent and always exits 0. |
+| `scripts/statusline.py` | Reads the state file and prints the status line. |
+| `scripts/panel.py` | Reads the state file and subagent logs and draws the live panel. |
+
+## Testing by hand
+
+Send a fake hook event, then check the result:
+
+```bash
+echo '{"hook_event_name":"SubagentStart","session_id":"test","agent_id":"a1","agent_type":"Explore"}' \
+  | python3 scripts/track.py
+echo '{"session_id":"test"}' | python3 scripts/statusline.py
+```
+
+`scripts/TestPrompt.txt` is a prompt that launches four parallel subagents. Use it to see the monitor in action.
