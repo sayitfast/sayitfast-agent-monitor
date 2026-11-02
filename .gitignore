@@ -1,0 +1,4 @@
+.DS_Store
+*.backup
+*.backup[0-9]*
+__pycache__/
