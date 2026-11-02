@@ -1,4 +1,4 @@
-# agent-monitor
+# Agent Monitor v2
 
 A Claude Code plugin that shows what your running subagents are doing.
 
@@ -50,6 +50,17 @@ python3 scripts/panel.py SESSION_ID   # follow one session
 
 The panel shows up to 4 sessions that were active in the last 30 minutes. Monsters use 24-bit color, so use a terminal that supports truecolor.
 
+- Each subagent gets its own pixel-art monster (Grizz, Squish, Peep, Blip, Ember, Bolt).
+- In Tabby, monsters are detailed 24x24 images drawn with Sixel graphics.
+- In other terminals (Mac Terminal, VS Code), monsters fall back to small text-block monsters.
+
+### Image monsters
+
+- The panel turns images on automatically when `TERM_PROGRAM` is `Tabby`.
+- Force images on: `AGENT_MONITOR_IMAGES=1 python3 scripts/panel.py`
+- Force images off: `AGENT_MONITOR_IMAGES=0 python3 scripts/panel.py`
+- Image size and spacing are set by `IMAGE_SCALE`, `IMAGE_COLS` and `IMAGE_ROWS` near the top of `panel.py`.
+
 ## Token counts and cost
 
 Token counts come from Claude Code's subagent logs in `~/.claude/projects/`. Costs are estimates at API list prices, set in the `PRICES` table at the top of `scripts/panel.py`. A model that isn't in the table shows `price n/a`; add it to the table to fix that.
@@ -73,3 +84,9 @@ echo '{"session_id":"test"}' | python3 scripts/statusline.py
 ```
 
 `scripts/TestPrompt.txt` is a prompt that launches four parallel subagents. Use it to see the monitor in action.
+
+## Known Limits
+
+- Images only show in terminals that support Sixel. Mac Terminal does not.
+- If a monster would sit too close to the bottom of the window, its image is skipped so the screen does not scroll. Make the window taller to see it.
+- Long lines are cut to fit the window width, so they never wrap.
