@@ -7,7 +7,7 @@ A Claude Code plugin that shows what your running subagents are doing.
 
 Python 3 standard library only. No dependencies.
 
-<img width="1600" height="1106" alt="monsterV3" src="https://github.com/user-attachments/assets/cca60b20-e49e-4abe-89f2-698c90862fb5" />
+<img width="1018" height="805" alt="Screenshot 2026-11-10 at 12 03 37 PM" src="https://github.com/user-attachments/assets/9657ab27-6528-4a21-8e3d-2158668d651a" />
 
 ## Install
 
