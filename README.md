@@ -57,7 +57,7 @@ Then type these two commands inside Claude Code, one at a time:
 ```
 
 ```
-/plugin install agent-monitor@rhett-local
+/plugin install agent-monitor@sayitfast
 ```
 
 ### Step 3. Restart Claude Code
@@ -165,7 +165,7 @@ git pull
 Then, inside Claude Code:
 
 ```
-/plugin marketplace update rhett-local
+/plugin marketplace update sayitfast
 ```
 
 ```
@@ -179,7 +179,7 @@ Then, inside Claude Code:
 1. Inside Claude Code, run:
 
    ```
-   /plugin uninstall agent-monitor@rhett-local
+   /plugin uninstall agent-monitor@sayitfast
    ```
 
 2. If you turned on the status line, remove the `statusLine` entry from `~/.claude/settings.json`.
@@ -238,3 +238,9 @@ rm -f ~/.claude/agent-monitor/test.json ~/.claude/agent-monitor/test.json.lock
 - The panel does not open on its own. Start it in a second terminal.
 - "Now" shows the latest tool call, not what the subagent is thinking.
 - Long lines are cut to fit the window, so they never wrap.
+
+---
+
+## License
+
+MIT. See [LICENSE](LICENSE).

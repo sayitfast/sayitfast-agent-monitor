@@ -44,4 +44,4 @@ Three scripts communicate only through per-session JSON state files in `~/.claud
 
 ## Installing locally
 
-`.claude-plugin/marketplace.json` defines a local marketplace (`rhett-local`) whose only plugin is this directory (`source: "./"`). Hook commands reference scripts via `${CLAUDE_PLUGIN_ROOT}`. Bump `version` in both `plugin.json` and `marketplace.json` together.
+`.claude-plugin/marketplace.json` defines a local marketplace (`sayitfast`) whose only plugin is this directory (`source: "./"`). Hook commands reference scripts via `${CLAUDE_PLUGIN_ROOT}`. Bump `version` in both `plugin.json` and `marketplace.json` together.
