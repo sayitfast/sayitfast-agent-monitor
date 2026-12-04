@@ -7,6 +7,11 @@ A Claude Code plugin that shows you what your subagents are doing while they run
 
 <img width="1018" height="805" alt="Agent Monitor live panel" src="https://github.com/user-attachments/assets/9657ab27-6528-4a21-8e3d-2158668d651a" />
 
+
+vscode terminal window expample:
+
+<img width="2158" height="1032" alt="Screenshot 2026-11-01 at 11 23 28 PM" src="https://github.com/user-attachments/assets/a523c493-9103-43e3-9e6a-6d7201eb9ebb" />
+
 ---
 
 ## Supported Systems
